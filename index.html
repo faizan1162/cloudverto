@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloudverto — Software & Cloud Engineering Agency</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="description" content="Cloudverto is a software engineering agency that builds high-performance SaaS platforms, cloud infrastructure, and AI-powered solutions for ambitious businesses worldwide.">
+<meta name="facebook-domain-verification" content="ajfasxerg8fw9czbl6ubp2r8nuvpe7" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --slate: #4A5568;
+    --accent: #1D9E75;
+    --accent-light: #E1F5EE;
+    --accent-mid: #0F6E56;
+    --warm-white: #FAFAF8;
+    --border: rgba(0,0,0,0.08);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--warm-white);
+    color: var(--navy);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,250,248,0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--slate);
+    font-size: 14px;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy) !important;
+    color: #fff !important;
+    padding: 9px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent-mid) !important; }
+
+  /* HERO */
+  .hero {
+    padding: 100px 6% 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-light);
+    color: var(--accent-mid);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 4.8vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    color: var(--navy);
+    margin-bottom: 22px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--slate);
+    line-height: 1.75;
+    margin-bottom: 36px;
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    padding: 13px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+    font-family: var(--sans);
+  }
+
+  .btn-primary:hover { background: var(--accent-mid); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1px solid rgba(13,27,42,0.2);
+    color: var(--navy);
+    padding: 13px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-block;
+    font-family: var(--sans);
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-mid); transform: translateY(-2px); }
+
+  /* HERO VISUAL */
+  .hero-visual { display: flex; flex-direction: column; gap: 12px; }
+
+  .stat-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card:hover { transform: translateX(5px); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stat-icon svg { width: 20px; height: 20px; }
+  .stat-label { font-size: 12px; color: var(--slate); margin-bottom: 2px; }
+  .stat-value { font-size: 15px; font-weight: 500; color: var(--navy); }
+
+  .trust-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+  .trust-pill {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 100px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--slate);
+  }
+
+  /* SECTIONS */
+  section { padding: 88px 6%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--slate);
+    max-width: 540px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  /* SERVICES */
+  .services-bg { background: #fff; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(0,0,0,0.07);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-item {
+    background: #fff;
+    padding: 36px 30px;
+    transition: background 0.25s;
+    position: relative;
+  }
+
+  .service-item:hover { background: #f7fdf9; }
+
+  .service-num {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .service-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .service-tag {
+    font-size: 11px;
+    color: var(--accent-mid);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .portfolio-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+
+  .portfolio-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .portfolio-visual {
+    background: var(--navy);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-card.featured .portfolio-visual { min-height: 280px; }
+
+  .portfolio-visual::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(29,158,117,0.15);
+    border-radius: 50%;
+    top: -60px;
+    right: -60px;
+  }
+
+  .portfolio-visual::after {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(29,158,117,0.1);
+    border-radius: 50%;
+    bottom: -30px;
+    left: -30px;
+  }
+
+  .portfolio-logo {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: #fff;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .portfolio-logo span { color: var(--accent); }
+
+  .portfolio-content { padding: 32px; }
+  .portfolio-card:not(.featured) .portfolio-content { padding: 28px; }
+
+  .portfolio-category {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 10px;
+  }
+
+  .portfolio-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .portfolio-desc {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .portfolio-results {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .result-item { }
+
+  .result-num {
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--accent-mid);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .result-label { font-size: 12px; color: var(--slate); }
+
+  .portfolio-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .stack-tag {
+    font-size: 11px;
+    background: var(--warm-white);
+    border: 0.5px solid var(--border);
+    color: var(--slate);
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .about-stat {
+    padding: 24px;
+    background: var(--accent-light);
+    border-radius: 12px;
+  }
+
+  .about-stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--accent-mid);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .about-stat-label { font-size: 13px; color: var(--accent-mid); }
+
+  .about-text p {
+    color: var(--slate);
+    font-size: 15px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    line-height: 1.75;
+  }
+
+  .skills-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+
+  .skill-tag {
+    background: var(--navy);
+    color: #E1F5EE;
+    font-size: 12px;
+    padding: 5px 13px;
+    border-radius: 100px;
+    font-weight: 400;
+  }
+
+  /* PROCESS */
+  .process-bg { background: var(--navy); }
+  .process-bg .section-tag { color: var(--accent); }
+  .process-bg h2 { color: #fff; }
+  .process-bg .section-desc { color: rgba(255,255,255,0.5); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .process-step {
+    padding: 36px 26px;
+    background: var(--navy-mid);
+    transition: background 0.2s;
+  }
+
+  .process-step:hover { background: rgba(29,158,117,0.1); }
+
+  .step-num {
+    font-family: var(--serif);
+    font-size: 40px;
+    color: rgba(255,255,255,0.1);
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .step-title { font-size: 16px; font-weight: 500; color: #fff; margin-bottom: 12px; }
+
+  .step-desc { font-size: 13px; color: rgba(255,255,255,0.48); line-height: 1.65; font-weight: 300; }
+
+  /* TESTIMONIAL */
+  .testimonial-section { background: var(--accent-light); }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .testimonial-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    border: 0.5px solid rgba(15,110,86,0.12);
+  }
+
+  .testimonial-quote {
+    font-size: 15px;
+    color: var(--navy);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+  .author-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-light);
+    flex-shrink: 0;
+  }
+
+  .author-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .author-title { font-size: 12px; color: var(--slate); }
+
+  /* CTA */
+  .cta-section {
+    background: var(--navy);
+    padding: 100px 6%;
+    text-align: center;
+  }
+
+  .cta-section .section-tag { color: var(--accent); }
+  .cta-section h2 { color: #fff; margin-bottom: 16px; }
+  .cta-section p { color: rgba(255,255,255,0.55); font-size: 16px; font-weight: 300; margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  .contact-options {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 20px 28px;
+    text-align: left;
+    min-width: 200px;
+    transition: background 0.2s;
+  }
+
+  .contact-card:hover { background: rgba(255,255,255,0.1); }
+
+  .contact-card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
+  .contact-card-value { font-size: 15px; color: #fff; font-weight: 400; }
+
+  .cta-note { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+  /* FOOTER */
+  footer {
+    background: #080f18;
+    padding: 48px 6% 32px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 40px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-top: 12px;
+    max-width: 280px;
+  }
+
+  .footer-logo { font-family: var(--serif); font-size: 20px; color: #fff; }
+  .footer-logo span { color: var(--accent); }
+
+  .footer-col h4 { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+
+  .footer-col a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.25); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.65s ease forwards; opacity: 0; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.22s; }
+  .delay-3 { animation-delay: 0.38s; }
+  .delay-4 { animation-delay: 0.54s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 5% 40px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .portfolio-card.featured { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+  /* WHATSAPP FLOAT */
+  .wa-btn {
+    position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 150;
+    display: flex; align-items: center; gap: 10px;
+    background: #25d366; color: #ffffff;
+    padding: 0.75rem 1.25rem; border-radius: 100px;
+    text-decoration: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.4), 0 2px 6px rgba(0,0,0,0.1);
+    transition: all 0.25s;
+  }
+  .wa-btn:hover {
+    background: #1ebe5d; transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(37,211,102,0.5), 0 4px 10px rgba(0,0,0,0.12);
+  }
+  .wa-icon { width: 20px; height: 20px; flex-shrink: 0; }
+  @media(max-width: 600px) {
+    .wa-btn { padding: 0.75rem; border-radius: 50%; bottom: 1.25rem; right: 1.25rem; }
+    .wa-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Cloud<span>verto</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="hero">
+    <div>
+      <div class="hero-tag fade-up">AI-powered solutions & Cloud Engineering</div>
+      <h1 class="fade-up delay-1">We build systems that <em>scale</em> with your ambition.</h1>
+      <p class="hero-desc fade-up delay-2">Cloudverto is a software engineering agency that builds high-performance SaaS platforms, cloud infrastructure, and AI-powered solutions for ambitious businesses worldwide.</p>
+      <div class="hero-actions fade-up delay-3">
+        <a href="#contact" class="btn-primary">Start a project</a>
+        <a href="#portfolio" class="btn-secondary">See our work</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up delay-4">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="stat-label">Engineering experience</div>
+          <div class="stat-value">10+ years building at scale</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <div class="stat-label">Platform reliability</div>
+          <div class="stat-value">99.99% uptime, zero compromise</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="stat-label">Security standard</div>
+          <div class="stat-value">Enterprise-grade, OWASP ready</div>
+        </div>
+      </div>
+      <div class="trust-row">
+        <div class="trust-pill">AWS Cloud</div>
+        <div class="trust-pill">Azure Certified</div>
+        <div class="trust-pill">UAE Based</div>
+        <div class="trust-pill">Remote-first</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="container">
+    <div class="section-tag">What we do</div>
+    <h2>End-to-end engineering,<br>done right the first time.</h2>
+    <p class="section-desc">From early-stage MVPs to enterprise SaaS platforms — we design, architect, and build software that performs under pressure and grows with your business.</p>
+    <div class="services-grid">
+
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <div class="service-title">Custom Software Development</div>
+        <div class="service-desc">We build full-stack web applications tailored to your exact requirements — not templated, not generic. Whether it's a client-facing product or an internal tool, we architect for performance, security, and long-term maintainability. Expect clean code, SOLID principles, and a system your team can actually work with.</div>
+        <div class="service-tags">
+          <span class="service-tag">Node.js</span>
+          <span class="service-tag">Laravel</span>
+          <span class="service-tag">Vue.js</span>
+          <span class="service-tag">React</span>
+          <span class="service-tag">PHP</span>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <div class="service-title">SaaS Development</div>
+        <div class="service-desc">We've built multi-tenant SaaS platforms that serve millions of users — and we know the pitfalls. From database schema design to subscription billing, role-based access control, and white-labelling, we handle the full product lifecycle. Your SaaS will be built to handle growth from day one, not retrofitted for it later.</div>
+        <div class="service-tags">
+          <span class="service-tag">Multi-tenant</span>
+          <span class="service-tag">Stripe</span>
+          <span class="service-tag">RBAC</span>
+          <span class="service-tag">White-label</span>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <div class="service-title">Cloud Infrastructure</div>
+        <div class="service-desc">We design and manage cloud architecture on AWS and Azure — not just deploying to a server, but building infrastructure that scales automatically, recovers from failure, and costs you only what it should. Redis caching, load balancing, CI/CD pipelines, Docker containers, and monitoring are all part of a standard engagement.</div>
+        <div class="service-tags">
+          <span class="service-tag">AWS</span>
+          <span class="service-tag">Azure</span>
+          <span class="service-tag">Docker</span>
+          <span class="service-tag">Jenkins</span>
+          <span class="service-tag">Redis</span>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <div class="service-title">API Development & Integrations</div>
+        <div class="service-desc">We design APIs that developers love and systems rely on. From RESTful and WebSocket APIs to complex third-party integrations — payment gateways, government services (UAE Pass, ICP, CID), CRM platforms, SMS providers, and more. If there's an API to integrate, we've likely done it — and documented it properly.</div>
+        <div class="service-tags">
+          <span class="service-tag">REST</span>
+          <span class="service-tag">WebSocket</span>
+          <span class="service-tag">UAE Pass</span>
+          <span class="service-tag">Stripe</span>
+          <span class="service-tag">Postman</span>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">05</div>
+        <div class="service-title">AI-Powered Solutions</div>
+        <div class="service-desc">AI isn't a feature to bolt on — it's a capability to design around. We help businesses identify where AI creates real value, then build it in: intelligent automation, smart search, content generation pipelines, recommendation engines, and AI-powered workflows embedded into your existing or new products.</div>
+        <div class="service-tags">
+          <span class="service-tag">AI Automation</span>
+          <span class="service-tag">LLM Integration</span>
+          <span class="service-tag">Smart Workflows</span>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-num">06</div>
+        <div class="service-title">Tech Consulting</div>
+        <div class="service-desc">Sometimes you need a senior engineer's eye more than a build team. We offer architecture reviews, technology stack selection, performance audits, security assessments, and strategic guidance for CTOs and founders making critical technical decisions. Honest, vendor-neutral advice — grounded in years of real-world delivery.</div>
+        <div class="service-tags">
+          <span class="service-tag">Architecture</span>
+          <span class="service-tag">Security Audit</span>
+          <span class="service-tag">Perf Review</span>
+          <span class="service-tag">Stack Advisory</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="section-tag">Selected work</div>
+    <h2>Projects built to perform,<br>designed to last.</h2>
+    <p class="section-desc">Real systems, real scale. Here's a selection of platforms and products we've designed, built, and delivered.</p>
+
+    <div class="portfolio-grid">
+
+      <!-- FEATURED -->
+      <div class="portfolio-card featured">
+        <div class="portfolio-visual">
+          <div class="portfolio-logo">SOP <span></span> </div>
+        </div>
+        <div class="portfolio-content">
+          <div class="portfolio-category">SaaS · Operations Platform · UAE</div>
+          <div class="portfolio-title">Enterprise Operations Platform — Multi-tenant SaaS</div>
+          <p class="portfolio-desc">A large-scale, multi-tenant SaaS platform automating complex operational workflows for an enterprise client in the UAE. The system handles bookings, access control, payment processing, government API integrations, and real-time operations across multiple tenants simultaneously — engineered to support millions of users with enterprise-grade reliability.</p>
+          <div class="portfolio-results">
+            <div class="result-item">
+              <div class="result-num">99.99%</div>
+              <div class="result-label">Uptime</div>
+            </div>
+            <div class="result-item">
+              <div class="result-num">1M+</div>
+              <div class="result-label">Users supported</div>
+            </div>
+            <div class="result-item">
+              <div class="result-num">5+</div>
+              <div class="result-label">Gov. integrations</div>
+            </div>
+          </div>
+          <div class="portfolio-stack">
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">Azure MySQL</span>
+            <span class="stack-tag">Redis</span>
+            <span class="stack-tag">RabbitMQ</span>
+            <span class="stack-tag">Jenkins CI/CD</span>
+            <span class="stack-tag">UAE Pass</span>
+            <span class="stack-tag">ADPAY</span>
+            <span class="stack-tag">Vue.js</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="portfolio-card">
+        <div class="portfolio-visual" style="background:#1A2E42;">
+          <div class="portfolio-logo" style="font-size:22px;">E-Commerce <span>Platform</span></div>
+        </div>
+        <div class="portfolio-content">
+          <div class="portfolio-category">Full-stack · E-Commerce · Pakistan</div>
+          <div class="portfolio-title">High-Performance E-Commerce Platform</div>
+          <p class="portfolio-desc">Designed and maintained a large-scale e-commerce platform handling high transaction volumes. Built Redis caching and queue-based background jobs to dramatically reduce server load and improve page response times under peak traffic.</p>
+          <div class="portfolio-results">
+            <div class="result-item">
+              <div class="result-num">60%</div>
+              <div class="result-label">Faster load times</div>
+            </div>
+            <div class="result-item">
+              <div class="result-num">Zero</div>
+              <div class="result-label">Downtime deploys</div>
+            </div>
+          </div>
+          <div class="portfolio-stack">
+            <span class="stack-tag">Laravel</span>
+            <span class="stack-tag">Redis</span>
+            <span class="stack-tag">MySQL</span>
+            <span class="stack-tag">REST API</span>
+            <span class="stack-tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="portfolio-card">
+        <div class="portfolio-visual" style="background:#0F6E56;">
+          <div class="portfolio-logo" style="font-size:22px;">SaaS <span>·</span> Backend</div>
+        </div>
+        <div class="portfolio-content">
+          <div class="portfolio-category">API · SaaS Backend · Global</div>
+          <div class="portfolio-title">High-Performance SaaS Backend Infrastructure</div>
+          <p class="portfolio-desc">Designed database schemas, built high-performance RESTful APIs consumed by web and mobile applications, and led a team of developers to maintain high code quality standards — for a growing SaaS product serving international markets.</p>
+          <div class="portfolio-results">
+            <div class="result-item">
+              <div class="result-num">10x</div>
+              <div class="result-label">Query optimisation</div>
+            </div>
+            <div class="result-item">
+              <div class="result-num">3</div>
+              <div class="result-label">Devs mentored</div>
+            </div>
+          </div>
+          <div class="portfolio-stack">
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">PostgreSQL</span>
+            <span class="stack-tag">AWS</span>
+            <span class="stack-tag">Docker</span>
+            <span class="stack-tag">TDD</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:#fff;">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat-num">10+</div>
+            <div class="about-stat-label">Years of engineering experience</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">50+</div>
+            <div class="about-stat-label">Projects delivered</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">3</div>
+            <div class="about-stat-label">Countries worked across</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">∞</div>
+            <div class="about-stat-label">Commitment to uptime</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-tag">About Cloudverto</div>
+        <h2>Senior engineers. Not junior teams with a senior title.</h2>
+        <p>Cloudverto was founded by Faizan Ali, a Senior Software Engineer and Solution Architect with over 10 years of experience building high-traffic platforms, enterprise SaaS systems, and cloud infrastructure across Pakistan and the UAE.</p>
+        <p>We work with startups and growing businesses who need reliable, senior-level execution — not someone learning on their project. Every engagement is handled with the same engineering rigour we've applied to systems serving millions of users.</p>
+        <p>Based in Abu Dhabi, we work remotely with clients globally — bringing a UAE-region advantage to international projects: government integration expertise, Arabic market knowledge, and timezone flexibility.</p>
+        <div class="skills-list">
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Laravel</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">Vue.js</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">Redis</span>
+          <span class="skill-tag">RabbitMQ</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">JWT / OAuth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-bg" id="process">
+  <div class="container">
+    <div class="section-tag">How we work</div>
+    <h2>Simple, transparent, reliable.</h2>
+    <p class="section-desc">No surprises. No scope creep. No bloated teams. Just a clear, repeatable process from first conversation to final deployment.</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery & Scoping</div>
+        <div class="step-desc">We start by understanding your goals, users, constraints, and existing systems. No assumptions. We ask the right questions so we can build the right thing — and give you an honest timeline and estimate.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Architecture & Design</div>
+        <div class="step-desc">Before writing code, we design the system. Database schema, API contracts, infrastructure topology, security model — all documented and agreed. This saves weeks downstream and prevents expensive rework.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Build & Iterate</div>
+        <div class="step-desc">Agile two-week sprints with weekly demos. You always know what's been built, what's next, and what decisions need your input. Staging environment available throughout — no surprises at launch.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Launch & Support</div>
+        <div class="step-desc">CI/CD deployment, monitoring dashboards, alerting setup, and documentation handover. We don't disappear after go-live — we offer ongoing support, performance tuning, and feature development as you grow.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+  <div class="container">
+    <div class="section-tag">What clients say</div>
+    <h2>Trusted by teams who<br>care about quality.</h2>
+    <p class="section-desc" style="margin-bottom:40px;">We let the work speak — and occasionally, let our clients do it for us.</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"CloudVerto built our entire SaaS backend from scratch. The architecture he designed handled our growth from 0 to 100k users without a single major incident. Exactly what we needed."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">N.</div>
+          <div>
+            <div class="author-name">Naveed.</div>
+            <div class="author-title">CTO, Venue Tech Startup — UAE</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+          <p class="testimonial-quote">"What impressed me most was how CloudVerto thought about problems — not just technically, but from a business perspective. He helped us make smarter architecture decisions early that saved us months later."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <div class="author-name">Sarah R.</div>
+            <div class="author-title">Founder, E-Commerce Platform — Pakistan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Reliable, communicative, and technically exceptional. The CI/CD pipeline and Redis caching improvements alone reduced our infrastructure costs by 35%. Highly recommend for any serious project."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MJ</div>
+          <div>
+            <div class="author-name">Michael J.</div>
+            <div class="author-title">Head of Engineering, SaaS Company — UK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="section-tag">Let's work together</div>
+    <h2>Ready to build something great?</h2>
+    <p>Tell us what you're working on. We respond within 24 hours and can typically start a discovery call within the week.</p>
+    <div class="contact-options">
+      <div class="contact-card">
+        <div class="contact-card-label">Email us</div>
+        <div class="contact-card-value">contact@cloudverto.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-label">Call or WhatsApp</div>
+        <div class="contact-card-value">+971 50 266 9654</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-label">LinkedIn</div>
+        <div class="contact-card-value">linkedin.com/in/cloudverto</div>
+      </div>
+    </div>
+    <a href="mailto:contact@cloudverto.com" class="btn-primary" style="font-size:15px;padding:14px 32px;">Send us a message</a>
+    <p class="cta-note" style="margin-top:20px;">Based in Abu Dhabi · Available for global remote projects · Response within 4 hours</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top" style="max-width:1200px;margin:0 auto;">
+    <div class="footer-brand">
+      <div class="footer-logo">Cloud<span>verto</span></div>
+      <p>Cloudverto is a software engineering agency that builds high-performance SaaS platforms, cloud infrastructure, and AI-powered solutions for ambitious businesses worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Custom Software</a>
+      <a href="#services">SaaS Development</a>
+      <a href="#services">Cloud Infrastructure</a>
+      <a href="#services">API Integrations</a>
+      <a href="#services">AI Solutions</a>
+      <a href="#services">Tech Consulting</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About</a>
+      <a href="#portfolio">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a href="https://linkedin.com/in/engrfaizy">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom" style="max-width:1200px;margin:0 auto;">
+    <div class="footer-copy">© 2026 Cloudverto. All rights reserved.</div>
+    <div class="footer-copy">cloudverto.com · Abu Dhabi, UAE</div>
+  </div>
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/971502669654" target="_blank" rel="noopener" class="wa-btn" aria-label="Chat on WhatsApp">
+    <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="wa-label">Let's Talk</span>
+  </a>
+</footer>
+
+</body>
+</html>
