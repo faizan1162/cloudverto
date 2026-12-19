@@ -4,3 +4,5 @@ deployment:
     - export DEPLOYPATH=/home/cloureij/public_html/
     - /bin/cp index.html $DEPLOYPATH
     - /bin/cp favicon.svg $DEPLOYPATH
+    - /bin/cp cloudverto-logo-white.svg $DEPLOYPATH
+    - /bin/cp cloudverto-logo.svg $DEPLOYPATH
