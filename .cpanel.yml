@@ -1,6 +1,6 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/cloudverto/public_html/
+    - export DEPLOYPATH=/home/cloureij/public_html/
     - /bin/cp index.html $DEPLOYPATH
     - /bin/cp favicon.svg $DEPLOYPATH
