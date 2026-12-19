@@ -4,1151 +4,1110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cloudverto — Software & Cloud Engineering Agency</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <meta name="description" content="Cloudverto is a software engineering agency that builds high-performance SaaS platforms, cloud infrastructure, and AI-powered solutions for ambitious businesses worldwide.">
 <meta name="facebook-domain-verification" content="ajfasxerg8fw9czbl6ubp2r8nuvpe7" />
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#060B12">
+<meta property="og:title" content="Cloudverto — Software & Cloud Engineering Agency">
+<meta property="og:description" content="High-performance SaaS platforms, cloud infrastructure and AI-powered solutions. Senior engineers, based in Abu Dhabi, working globally.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cloudverto.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
+    --bg: #060B12;
+    --bg-2: #0A1420;
     --navy: #0D1B2A;
-    --navy-mid: #1A2E42;
-    --slate: #4A5568;
+    --surface: rgba(255,255,255,0.035);
+    --surface-2: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.08);
+    --line-2: rgba(255,255,255,0.14);
+    --text: #E9EFF5;
+    --muted: #8D9DB1;
+    --dim: #5D6E83;
     --accent: #1D9E75;
-    --accent-light: #E1F5EE;
-    --accent-mid: #0F6E56;
-    --warm-white: #FAFAF8;
-    --border: rgba(0,0,0,0.08);
-    --serif: 'DM Serif Display', Georgia, serif;
-    --sans: 'DM Sans', sans-serif;
+    --mint: #3EE0A8;
+    --sky: #38BDF8;
+    --grad: linear-gradient(100deg, #3EE0A8 0%, #1D9E75 45%, #38BDF8 100%);
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --radius: 20px;
+    --max: 1200px;
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
   body {
     font-family: var(--sans);
-    background: var(--warm-white);
-    color: var(--navy);
+    background: var(--bg);
+    color: var(--text);
     font-size: 16px;
     line-height: 1.7;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* NAV */
+  ::selection { background: rgba(62,224,168,0.3); color: #fff; }
+
+  a { color: inherit; }
+
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  .grad-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav-wrap {
+    position: fixed; top: 16px; left: 0; right: 0; z-index: 100;
+    padding: 0 16px;
+  }
   nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(250,250,248,0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 0.5px solid var(--border);
-    padding: 0 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
+    max-width: var(--max); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 12px 0 20px;
+    border: 1px solid transparent; border-radius: 16px;
+    transition: background .3s, border-color .3s, backdrop-filter .3s;
   }
-
+  .nav-wrap.scrolled nav {
+    background: rgba(10,20,32,0.72);
+    border-color: var(--line);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
   .logo {
-    font-family: var(--serif);
-    font-size: 22px;
-    color: var(--navy);
-    letter-spacing: -0.5px;
-    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--display); font-weight: 600; font-size: 20px;
+    letter-spacing: -0.5px; text-decoration: none; color: #fff;
   }
+  .logo svg { width: 28px; height: 28px; }
+  .logo-text { font-weight: inherit; }
+  .logo span { color: var(--mint); }
 
-  .logo span { color: var(--accent); }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-    align-items: center;
-  }
-
+  .nav-links { display: flex; gap: 6px; list-style: none; align-items: center; }
   .nav-links a {
-    text-decoration: none;
-    color: var(--slate);
-    font-size: 14px;
-    font-weight: 400;
-    transition: color 0.2s;
+    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+    padding: 8px 14px; border-radius: 10px; transition: color .2s, background .2s;
   }
+  .nav-links a:hover { color: #fff; background: var(--surface-2); }
 
-  .nav-links a:hover { color: var(--navy); }
-
-  .nav-cta {
-    background: var(--navy) !important;
-    color: #fff !important;
-    padding: 9px 22px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: background 0.2s !important;
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--sans); font-size: 15px; font-weight: 600;
+    text-decoration: none; border-radius: 12px; padding: 13px 24px;
+    transition: transform .2s, box-shadow .25s, background .25s, border-color .25s, color .25s;
+    cursor: pointer; border: none; white-space: nowrap;
   }
+  .btn svg { width: 16px; height: 16px; transition: transform .2s; }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-primary {
+    background: var(--grad); color: #04140E;
+    box-shadow: 0 0 0 1px rgba(62,224,168,0.4), 0 8px 30px -8px rgba(62,224,168,0.55);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(62,224,168,0.6), 0 14px 40px -8px rgba(62,224,168,0.7); }
+  .btn-ghost { background: var(--surface); color: #fff; border: 1px solid var(--line-2); }
+  .btn-ghost:hover { background: var(--surface-2); border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
+  .nav-links .btn { padding: 10px 18px; font-size: 14px; color: #04140E; }
+  .nav-links .btn:hover { background: var(--grad); color: #04140E; }
 
-  .nav-cta:hover { background: var(--accent-mid) !important; }
+  .menu-btn {
+    display: none; width: 44px; height: 44px; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--line); cursor: pointer;
+    align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+  }
+  .menu-btn span { display: block; width: 18px; height: 2px; background: #fff; border-radius: 2px; transition: transform .25s, opacity .25s; }
+  .nav-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-open .menu-btn span:nth-child(2) { opacity: 0; }
+  .nav-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  /* HERO */
+  /* ---------- HERO ---------- */
   .hero {
-    padding: 100px 6% 80px;
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 60px;
-    align-items: center;
+    position: relative; overflow: hidden;
+    padding: 168px 0 96px;
+  }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .hero-bg .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  .orb-1 { width: 520px; height: 520px; background: #1D9E75; top: -160px; left: -120px; animation: drift 18s ease-in-out infinite; }
+  .orb-2 { width: 460px; height: 460px; background: #0E5E8C; top: 40px; right: -140px; animation: drift 22s ease-in-out infinite reverse; }
+  .orb-3 { width: 300px; height: 300px; background: #3EE0A8; bottom: -120px; left: 40%; opacity: .22; animation: drift 26s ease-in-out infinite; }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(40px,30px) scale(1.06); }
+    66% { transform: translate(-30px,20px) scale(.96); }
   }
 
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--accent-light);
-    color: var(--accent-mid);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 6px 14px;
-    border-radius: 100px;
-    margin-bottom: 24px;
+  .hero-inner {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); gap: 64px; align-items: center;
   }
 
-  .hero-tag::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    flex-shrink: 0;
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px 6px 6px; border-radius: 100px;
+    background: var(--surface); border: 1px solid var(--line-2);
+    font-size: 13px; color: var(--muted); margin-bottom: 28px;
+  }
+  .badge b {
+    font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    color: #04140E; background: var(--grad); padding: 3px 10px; border-radius: 100px;
   }
 
   h1 {
-    font-family: var(--serif);
-    font-size: clamp(38px, 4.8vw, 58px);
-    line-height: 1.08;
-    letter-spacing: -1.5px;
-    color: var(--navy);
-    margin-bottom: 22px;
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(42px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.035em;
+    color: #fff; margin-bottom: 24px;
   }
+  .hero-desc { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 36px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
 
-  h1 em {
-    font-style: italic;
-    color: var(--accent);
+  .trust { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; color: var(--dim); font-size: 13px; }
+  .trust-item { display: inline-flex; align-items: center; gap: 8px; }
+  .trust-item svg { width: 16px; height: 16px; color: var(--mint); }
+
+  /* console */
+  .hero-visual { position: relative; }
+  .console {
+    position: relative; border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(20,34,50,0.85), rgba(10,20,32,0.9));
+    border: 1px solid var(--line-2);
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(62,224,168,0.06), inset 0 1px 0 rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    transform: perspective(1400px) rotateY(-6deg) rotateX(3deg);
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
   }
-
-  .hero-desc {
-    font-size: 17px;
-    color: var(--slate);
-    line-height: 1.75;
-    margin-bottom: 36px;
-    font-weight: 300;
-    max-width: 480px;
+  .hero-visual:hover .console { transform: perspective(1400px) rotateY(0) rotateX(0); }
+  .console::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(140deg, rgba(62,224,168,0.5), transparent 35%, transparent 70%, rgba(56,189,248,0.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
   }
-
-  .hero-actions {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
+  .console-bar {
+    display: flex; align-items: center; gap: 8px; padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
   }
+  .console-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2A3A4D; }
+  .console-bar i:nth-child(1) { background: #FF5F57; } .console-bar i:nth-child(2) { background: #FEBC2E; } .console-bar i:nth-child(3) { background: #28C840; }
+  .console-title { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--mint); }
+  .live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(62,224,168,.6); animation: ping 1.8s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(62,224,168,.6); } 80%,100% { box-shadow: 0 0 0 8px rgba(62,224,168,0); } }
 
-  .btn-primary {
-    background: var(--navy);
-    color: #fff;
-    padding: 13px 28px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    transition: background 0.2s, transform 0.15s;
-    display: inline-block;
-    font-family: var(--sans);
+  .console-body { padding: 20px; display: grid; gap: 14px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .metric-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+  .metric-val { font-family: var(--display); font-weight: 600; font-size: 22px; color: #fff; line-height: 1.3; }
+  .metric-val small { font-size: 12px; color: var(--mint); font-family: var(--sans); font-weight: 500; margin-left: 4px; }
+
+  .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 6px; }
+  .chart-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin-bottom: 4px; }
+  .chart-head b { color: var(--text); font-weight: 500; }
+  .chart svg { width: 100%; height: 90px; display: block; }
+  .chart .line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 2.4s .6s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .terminal {
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.9;
+    background: #050A10; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-height: 148px;
   }
+  .terminal .ln { opacity: 0; transform: translateY(4px); animation: lnIn .4s ease forwards; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .terminal .p { color: var(--sky); } .terminal .ok { color: var(--mint); } .terminal .d { color: var(--dim); }
+  .terminal .ln:nth-child(1) { animation-delay: .9s; } .terminal .ln:nth-child(2) { animation-delay: 1.5s; }
+  .terminal .ln:nth-child(3) { animation-delay: 2.0s; } .terminal .ln:nth-child(4) { animation-delay: 2.5s; }
+  .terminal .ln:nth-child(5) { animation-delay: 3.0s; }
+  .cursor { display: inline-block; width: 7px; height: 14px; background: var(--mint); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes lnIn { to { opacity: 1; transform: none; } }
+  @keyframes blink { 50% { opacity: 0; } }
 
-  .btn-primary:hover { background: var(--accent-mid); transform: translateY(-2px); }
-
-  .btn-secondary {
-    border: 1px solid rgba(13,27,42,0.2);
-    color: var(--navy);
-    padding: 13px 28px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 400;
-    transition: border-color 0.2s, color 0.2s, transform 0.15s;
-    display: inline-block;
-    font-family: var(--sans);
+  .float-chip {
+    position: absolute; z-index: 2;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 14px;
+    background: rgba(13,27,42,0.85); border: 1px solid var(--line-2);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px -12px rgba(0,0,0,0.6);
+    font-size: 13px; font-weight: 500; color: #fff;
+    animation: bob 6s ease-in-out infinite;
   }
+  .float-chip .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(62,224,168,0.12); color: var(--mint); }
+  .float-chip .ic svg { width: 16px; height: 16px; }
+  .float-chip small { display: block; font-size: 11px; color: var(--dim); font-weight: 400; line-height: 1.2; }
+  .chip-1 { top: -22px; left: -28px; }
+  .chip-2 { bottom: 40px; right: -30px; animation-delay: -3s; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-mid); transform: translateY(-2px); }
-
-  /* HERO VISUAL */
-  .hero-visual { display: flex; flex-direction: column; gap: 12px; }
-
-  .stat-card {
-    background: #fff;
-    border: 0.5px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    transition: transform 0.2s, box-shadow 0.2s;
+  /* ---------- MARQUEE ---------- */
+  .marquee-section { padding: 28px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.015); }
+  .marquee-label { text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; }
+  .marquee {
+    overflow: hidden; padding-bottom: 22px;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
-
-  .stat-card:hover { transform: translateX(5px); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-
-  .stat-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--accent-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+  .marquee-track { display: flex; gap: 14px; width: max-content; animation: scroll 40s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .tech {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 18px; border-radius: 100px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap;
   }
+  .tech::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--grad); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
 
-  .stat-icon svg { width: 20px; height: 20px; }
-  .stat-label { font-size: 12px; color: var(--slate); margin-bottom: 2px; }
-  .stat-value { font-size: 15px; font-weight: 500; color: var(--navy); }
-
-  .trust-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-
-  .trust-pill {
-    background: #fff;
-    border: 0.5px solid var(--border);
-    border-radius: 100px;
-    padding: 7px 14px;
-    font-size: 12px;
-    color: var(--slate);
+  /* ---------- SECTIONS ---------- */
+  section { position: relative; padding: 120px 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--mint); margin-bottom: 18px;
   }
-
-  /* SECTIONS */
-  section { padding: 88px 6%; }
-  .container { max-width: 1200px; margin: 0 auto; }
-
-  .section-tag {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-mid);
-    margin-bottom: 12px;
-  }
-
+  .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--mint); }
   h2 {
-    font-family: var(--serif);
-    font-size: clamp(30px, 3.6vw, 44px);
-    line-height: 1.12;
-    letter-spacing: -0.8px;
-    color: var(--navy);
-    margin-bottom: 16px;
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.03em; color: #fff;
+    margin-bottom: 18px;
+  }
+  .lead { font-size: 17px; color: var(--muted); max-width: 580px; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 64px; flex-wrap: wrap; }
+  .section-head .lead { max-width: 440px; }
+  .section-head.center .lead { max-width: 580px; }
+  .section-head.center { flex-direction: column; align-items: center; text-align: center; }
+
+  /* stats */
+  .stats { padding: 80px 0; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: var(--line); gap: 1px;
+  }
+  .stat { background: var(--bg); padding: 36px 28px; }
+  .stat-num { font-family: var(--display); font-weight: 600; font-size: clamp(40px, 4.5vw, 56px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 10px; }
+  .stat-label { color: var(--muted); font-size: 14px; }
+
+  /* spotlight card base */
+  .card {
+    position: relative; border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border: 1px solid var(--line);
+    overflow: hidden; isolation: isolate;
+    transition: border-color .3s, transform .3s;
+  }
+  .card::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(62,224,168,0.11), transparent 45%);
+  }
+  .card:hover { border-color: rgba(62,224,168,0.3); }
+  .card:hover::after { opacity: 1; }
+
+  /* ---------- SERVICES ---------- */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .svc { padding: 32px; display: flex; flex-direction: column; grid-column: span 2; }
+  .svc.wide { grid-column: span 3; }
+  .svc.full { grid-column: 1 / -1; }
+  .svc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+  .svc-icon {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(140deg, rgba(62,224,168,0.18), rgba(56,189,248,0.08));
+    border: 1px solid rgba(62,224,168,0.25); color: var(--mint);
+  }
+  .svc-icon svg { width: 24px; height: 24px; }
+  .svc-num { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .svc h3 { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; color: #fff; margin-bottom: 12px; line-height: 1.25; }
+  .svc p { color: var(--muted); font-size: 14.5px; line-height: 1.75; margin-bottom: 24px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--line);
   }
 
-  .section-desc {
-    font-size: 16px;
-    color: var(--slate);
-    max-width: 540px;
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 56px;
+  /* ---------- WORK ---------- */
+  .work-section { background: linear-gradient(180deg, var(--bg), var(--bg-2) 50%, var(--bg)); }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .case { display: flex; flex-direction: column; }
+  .case.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr 1fr; }
+  .case-visual {
+    position: relative; min-height: 240px; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 20%, rgba(29,158,117,0.35), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(56,189,248,0.22), transparent 55%), #08131F;
+    border-bottom: 1px solid var(--line);
+    display: grid; place-items: center; padding: 32px;
+  }
+  .case.featured .case-visual { border-bottom: none; border-right: 1px solid var(--line); min-height: 420px; }
+  .case-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+    background-size: 22px 22px; opacity: .5;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+  .case-visual svg { position: relative; width: 100%; max-width: 440px; height: auto; }
+  .case-visual .flow { stroke-dasharray: 4 6; animation: flow 1.4s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+  .case-mark {
+    position: relative; font-family: var(--display); font-weight: 600; font-size: 30px; letter-spacing: -0.02em; color: #fff; text-align: center; line-height: 1.15;
+  }
+  .case-mark small { display: block; font-family: var(--mono); font-size: 12px; color: var(--mint); font-weight: 400; letter-spacing: .1em; text-transform: uppercase; margin-top: 10px; }
+  .case-body { padding: 36px; display: flex; flex-direction: column; }
+  .case-cat { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--mint); margin-bottom: 14px; }
+  .case h3 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; color: #fff; margin-bottom: 14px; }
+  .case p { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+  .results { display: flex; gap: 36px; flex-wrap: wrap; margin-bottom: 28px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .result-num { font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .result-label { font-size: 13px; color: var(--dim); }
+  .case .tags { margin-top: auto; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: center; }
+  .founder { padding: 36px; }
+  .founder-head { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+    background: var(--grad); color: #04140E; font-family: var(--display); font-weight: 700; font-size: 24px;
+  }
+  .founder-name { font-family: var(--display); font-weight: 600; font-size: 20px; color: #fff; line-height: 1.2; }
+  .founder-role { font-size: 13px; color: var(--muted); }
+  .founder-list { list-style: none; display: grid; gap: 14px; margin-bottom: 28px; }
+  .founder-list li { display: flex; gap: 12px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .founder-list svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--mint); margin-top: 1px; }
+  .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mini { padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
+  .mini b { display: block; font-family: var(--display); font-size: 26px; font-weight: 600; color: #fff; line-height: 1.1; }
+  .mini span { font-size: 12.5px; color: var(--dim); }
+  .about-text p { color: var(--muted); font-size: 16px; margin-bottom: 18px; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+
+  /* ---------- PROCESS ---------- */
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+  .process::before {
+    content: ''; position: absolute; top: 27px; left: 28px; right: 28px; height: 1px;
+    background: linear-gradient(90deg, rgba(62,224,168,0.6), rgba(56,189,248,0.4), rgba(255,255,255,0.08));
+  }
+  .step { position: relative; }
+  .step-dot {
+    position: relative; z-index: 1;
+    width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+    background: var(--bg); border: 1px solid rgba(62,224,168,0.35);
+    font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--mint);
+    margin-bottom: 28px; box-shadow: 0 0 0 6px var(--bg), 0 0 30px -6px rgba(62,224,168,0.5);
+  }
+  .step h3 { font-family: var(--display); font-weight: 600; font-size: 20px; color: #fff; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .step p { color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .quote { padding: 32px; display: flex; flex-direction: column; }
+  .stars { display: flex; gap: 3px; color: var(--mint); margin-bottom: 20px; }
+  .stars svg { width: 16px; height: 16px; }
+  .quote blockquote { color: var(--text); font-size: 15.5px; line-height: 1.75; margin-bottom: 28px; flex: 1; }
+  .author { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .author-av {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
+    background: rgba(62,224,168,0.12); border: 1px solid rgba(62,224,168,0.25);
+    color: var(--mint); font-weight: 600; font-size: 14px;
+  }
+  .author-name { font-weight: 600; font-size: 14.5px; color: #fff; line-height: 1.3; }
+  .author-title { font-size: 12.5px; color: var(--dim); }
+
+  /* ---------- CTA ---------- */
+  .cta-panel {
+    position: relative; overflow: hidden; border-radius: 28px; padding: 88px 48px; text-align: center;
+    background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(29,158,117,0.45), transparent 70%), radial-gradient(ellipse 40% 60% at 90% 100%, rgba(56,189,248,0.22), transparent 70%), #08131F;
+    border: 1px solid rgba(62,224,168,0.25);
+  }
+  .cta-panel::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
+  }
+  .cta-panel > * { position: relative; }
+  .cta-panel h2 { font-size: clamp(36px, 5vw, 64px); max-width: 760px; margin: 0 auto 20px; }
+  .cta-panel .lead { margin: 0 auto 40px; }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+  .contacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 860px; margin: 0 auto; }
+  .contact {
+    display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none;
+    padding: 18px 20px; border-radius: 16px; background: rgba(6,11,18,0.55); border: 1px solid var(--line-2);
+    transition: border-color .25s, transform .25s, background .25s;
+  }
+  .contact:hover { border-color: rgba(62,224,168,0.45); transform: translateY(-3px); background: rgba(6,11,18,0.75); }
+  .contact .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(62,224,168,0.12); color: var(--mint); flex-shrink: 0; }
+  .contact .ic svg { width: 20px; height: 20px; }
+  .contact-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); }
+  .contact-val { font-size: 14.5px; color: #fff; font-weight: 500; word-break: break-word; }
+  .cta-note { margin-top: 32px; font-size: 13px; color: var(--dim); }
+
+  /* ---------- FOOTER ---------- */
+  footer { border-top: 1px solid var(--line); padding: 72px 0 36px; }
+  .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  .footer-brand p { color: var(--dim); font-size: 14px; max-width: 340px; margin-top: 16px; }
+  .footer-col h4 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; }
+  .footer-col a { display: block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 10px; transition: color .2s; }
+  .footer-col a:hover { color: var(--mint); }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--dim); }
+  .footer-giant {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.05em; line-height: .8;
+    font-size: clamp(80px, 18vw, 240px); text-align: center; margin-top: 48px; user-select: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 
-  /* SERVICES */
-  .services-bg { background: #fff; }
+  /* ---------- WHATSAPP ---------- */
+  .wa-btn {
+    position: fixed; bottom: 24px; right: 24px; z-index: 150;
+    display: flex; align-items: center; gap: 10px;
+    background: #25d366; color: #fff; padding: 12px 20px; border-radius: 100px;
+    text-decoration: none; font-family: var(--sans); font-size: 14px; font-weight: 600;
+    box-shadow: 0 8px 28px -6px rgba(37,211,102,0.6), 0 2px 6px rgba(0,0,0,0.25);
+    transition: transform .25s, box-shadow .25s, background .25s;
+  }
+  .wa-btn:hover { background: #1ebe5d; transform: translateY(-3px); box-shadow: 0 14px 36px -6px rgba(37,211,102,0.7); }
+  .wa-icon { width: 20px; height: 20px; flex-shrink: 0; }
 
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(0,0,0,0.07);
-    border: 1px solid rgba(0,0,0,0.07);
-    border-radius: 16px;
-    overflow: hidden;
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; } .d5 { transition-delay: .40s; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: minmax(0,1fr); gap: 72px; }
+    .hero-visual { max-width: 560px; margin: 0 auto; width: 100%; }
+    .console { transform: none; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .svc, .svc.wide, .svc.full { grid-column: span 1; }
+    .case.featured { grid-template-columns: 1fr; }
+    .case.featured .case-visual { border-right: none; border-bottom: 1px solid var(--line); min-height: 280px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .process { grid-template-columns: 1fr 1fr; row-gap: 48px; }
+    .process::before { display: none; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .quotes { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
   }
 
-  .service-item {
-    background: #fff;
-    padding: 36px 30px;
-    transition: background 0.25s;
-    position: relative;
-  }
-
-  .service-item:hover { background: #f7fdf9; }
-
-  .service-num {
-    font-size: 11px;
-    color: var(--accent);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    margin-bottom: 20px;
-  }
-
-  .service-title {
-    font-size: 17px;
-    font-weight: 500;
-    color: var(--navy);
-    margin-bottom: 12px;
-    line-height: 1.3;
-  }
-
-  .service-desc {
-    font-size: 14px;
-    color: var(--slate);
-    line-height: 1.7;
-    font-weight: 300;
-    margin-bottom: 20px;
-  }
-
-  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-
-  .service-tag {
-    font-size: 11px;
-    color: var(--accent-mid);
-    background: var(--accent-light);
-    padding: 3px 10px;
-    border-radius: 100px;
-  }
-
-  /* PORTFOLIO */
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-
-  .portfolio-card {
-    background: #fff;
-    border: 0.5px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
-
-  .portfolio-card.featured {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .portfolio-visual {
-    background: var(--navy);
-    min-height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .portfolio-card.featured .portfolio-visual { min-height: 280px; }
-
-  .portfolio-visual::before {
-    content: '';
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    background: rgba(29,158,117,0.15);
-    border-radius: 50%;
-    top: -60px;
-    right: -60px;
-  }
-
-  .portfolio-visual::after {
-    content: '';
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    background: rgba(29,158,117,0.1);
-    border-radius: 50%;
-    bottom: -30px;
-    left: -30px;
-  }
-
-  .portfolio-logo {
-    font-family: var(--serif);
-    font-size: 28px;
-    color: #fff;
-    letter-spacing: -0.5px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .portfolio-logo span { color: var(--accent); }
-
-  .portfolio-content { padding: 32px; }
-  .portfolio-card:not(.featured) .portfolio-content { padding: 28px; }
-
-  .portfolio-category {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent-mid);
-    margin-bottom: 10px;
-  }
-
-  .portfolio-title {
-    font-family: var(--serif);
-    font-size: 22px;
-    color: var(--navy);
-    margin-bottom: 12px;
-    line-height: 1.2;
-  }
-
-  .portfolio-desc {
-    font-size: 14px;
-    color: var(--slate);
-    line-height: 1.7;
-    font-weight: 300;
-    margin-bottom: 20px;
-  }
-
-  .portfolio-results {
-    display: flex;
-    gap: 24px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-
-  .result-item { }
-
-  .result-num {
-    font-family: var(--serif);
-    font-size: 26px;
-    color: var(--accent-mid);
-    line-height: 1;
-    margin-bottom: 2px;
-  }
-
-  .result-label { font-size: 12px; color: var(--slate); }
-
-  .portfolio-stack { display: flex; flex-wrap: wrap; gap: 6px; }
-
-  .stack-tag {
-    font-size: 11px;
-    background: var(--warm-white);
-    border: 0.5px solid var(--border);
-    color: var(--slate);
-    padding: 3px 10px;
-    border-radius: 100px;
-  }
-
-  /* ABOUT */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .about-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .about-stat {
-    padding: 24px;
-    background: var(--accent-light);
-    border-radius: 12px;
-  }
-
-  .about-stat-num {
-    font-family: var(--serif);
-    font-size: 36px;
-    color: var(--accent-mid);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-
-  .about-stat-label { font-size: 13px; color: var(--accent-mid); }
-
-  .about-text p {
-    color: var(--slate);
-    font-size: 15px;
-    font-weight: 300;
-    margin-bottom: 16px;
-    line-height: 1.75;
-  }
-
-  .skills-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-
-  .skill-tag {
-    background: var(--navy);
-    color: #E1F5EE;
-    font-size: 12px;
-    padding: 5px 13px;
-    border-radius: 100px;
-    font-weight: 400;
-  }
-
-  /* PROCESS */
-  .process-bg { background: var(--navy); }
-  .process-bg .section-tag { color: var(--accent); }
-  .process-bg h2 { color: #fff; }
-  .process-bg .section-desc { color: rgba(255,255,255,0.5); }
-
-  .process-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-
-  .process-step {
-    padding: 36px 26px;
-    background: var(--navy-mid);
-    transition: background 0.2s;
-  }
-
-  .process-step:hover { background: rgba(29,158,117,0.1); }
-
-  .step-num {
-    font-family: var(--serif);
-    font-size: 40px;
-    color: rgba(255,255,255,0.1);
-    margin-bottom: 20px;
-    line-height: 1;
-  }
-
-  .step-title { font-size: 16px; font-weight: 500; color: #fff; margin-bottom: 12px; }
-
-  .step-desc { font-size: 13px; color: rgba(255,255,255,0.48); line-height: 1.65; font-weight: 300; }
-
-  /* TESTIMONIAL */
-  .testimonial-section { background: var(--accent-light); }
-
-  .testimonial-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-
-  .testimonial-card {
-    background: #fff;
-    border-radius: 14px;
-    padding: 28px;
-    border: 0.5px solid rgba(15,110,86,0.12);
-  }
-
-  .testimonial-quote {
-    font-size: 15px;
-    color: var(--navy);
-    line-height: 1.7;
-    font-weight: 300;
-    margin-bottom: 20px;
-    font-style: italic;
-  }
-
-  .testimonial-author { display: flex; align-items: center; gap: 12px; }
-
-  .author-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: var(--navy);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--accent-light);
-    flex-shrink: 0;
-  }
-
-  .author-name { font-size: 14px; font-weight: 500; color: var(--navy); }
-  .author-title { font-size: 12px; color: var(--slate); }
-
-  /* CTA */
-  .cta-section {
-    background: var(--navy);
-    padding: 100px 6%;
-    text-align: center;
-  }
-
-  .cta-section .section-tag { color: var(--accent); }
-  .cta-section h2 { color: #fff; margin-bottom: 16px; }
-  .cta-section p { color: rgba(255,255,255,0.55); font-size: 16px; font-weight: 300; margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto; }
-
-  .contact-options {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 32px;
-  }
-
-  .contact-card {
-    background: rgba(255,255,255,0.06);
-    border: 0.5px solid rgba(255,255,255,0.12);
-    border-radius: 12px;
-    padding: 20px 28px;
-    text-align: left;
-    min-width: 200px;
-    transition: background 0.2s;
-  }
-
-  .contact-card:hover { background: rgba(255,255,255,0.1); }
-
-  .contact-card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
-  .contact-card-value { font-size: 15px; color: #fff; font-weight: 400; }
-
-  .cta-note { font-size: 13px; color: rgba(255,255,255,0.35); }
-
-  /* FOOTER */
-  footer {
-    background: #080f18;
-    padding: 48px 6% 32px;
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 48px;
-    padding-bottom: 40px;
-    border-bottom: 0.5px solid rgba(255,255,255,0.07);
-    margin-bottom: 32px;
-  }
-
-  .footer-brand p {
-    font-size: 14px;
-    color: rgba(255,255,255,0.4);
-    font-weight: 300;
-    line-height: 1.7;
-    margin-top: 12px;
-    max-width: 280px;
-  }
-
-  .footer-logo { font-family: var(--serif); font-size: 20px; color: #fff; }
-  .footer-logo span { color: var(--accent); }
-
-  .footer-col h4 { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
-
-  .footer-col a {
-    display: block;
-    font-size: 14px;
-    color: rgba(255,255,255,0.55);
-    text-decoration: none;
-    margin-bottom: 10px;
-    transition: color 0.2s;
-    font-weight: 300;
-  }
-
-  .footer-col a:hover { color: var(--accent); }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.25); }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .fade-up { animation: fadeUp 0.65s ease forwards; opacity: 0; }
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.22s; }
-  .delay-3 { animation-delay: 0.38s; }
-  .delay-4 { animation-delay: 0.54s; }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 5% 40px; }
-    .services-grid { grid-template-columns: 1fr 1fr; }
-    .about-grid { grid-template-columns: 1fr; gap: 40px; }
-    .process-steps { grid-template-columns: 1fr 1fr; }
-    .portfolio-card.featured { grid-template-columns: 1fr; }
-    .portfolio-grid { grid-template-columns: 1fr; }
-    .testimonial-grid { grid-template-columns: 1fr; }
-    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  @media (max-width: 820px) {
+    .menu-btn { display: flex; }
+    .nav-links {
+      position: absolute; top: 72px; left: 16px; right: 16px;
+      flex-direction: column; align-items: stretch; gap: 4px; padding: 12px;
+      background: rgba(10,20,32,0.96); border: 1px solid var(--line-2); border-radius: 16px;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s, transform .25s;
+    }
+    .nav-open .nav-links { opacity: 1; transform: none; pointer-events: auto; }
+    .nav-open nav { background: rgba(10,20,32,0.9); border-color: var(--line); }
+    .nav-links a { padding: 12px 14px; font-size: 15px; }
+    .nav-links .btn { justify-content: center; margin-top: 6px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .contacts { grid-template-columns: 1fr; max-width: 420px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
   }
 
   @media (max-width: 600px) {
-    .nav-links { display: none; }
-    .services-grid { grid-template-columns: 1fr; }
-    .process-steps { grid-template-columns: 1fr; }
-    .about-stats { grid-template-columns: 1fr 1fr; }
-  }
-  /* WHATSAPP FLOAT */
-  .wa-btn {
-    position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 150;
-    display: flex; align-items: center; gap: 10px;
-    background: #25d366; color: #ffffff;
-    padding: 0.75rem 1.25rem; border-radius: 100px;
-    text-decoration: none; font-family: 'DM Sans', sans-serif;
-    font-size: 0.875rem; font-weight: 700;
-    box-shadow: 0 4px 16px rgba(37,211,102,0.4), 0 2px 6px rgba(0,0,0,0.1);
-    transition: all 0.25s;
-  }
-  .wa-btn:hover {
-    background: #1ebe5d; transform: translateY(-3px);
-    box-shadow: 0 8px 28px rgba(37,211,102,0.5), 0 4px 10px rgba(0,0,0,0.12);
-  }
-  .wa-icon { width: 20px; height: 20px; flex-shrink: 0; }
-  @media(max-width: 600px) {
-    .wa-btn { padding: 0.75rem; border-radius: 50%; bottom: 1.25rem; right: 1.25rem; }
+    section { padding: 88px 0; }
+    .hero { padding: 132px 0 72px; }
+    .bento, .process { grid-template-columns: 1fr; }
+    .stat { padding: 24px 18px; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .metrics .metric:last-child { display: none; }
+    .chip-1 { left: -6px; top: -26px; }
+    .chip-2 { right: -6px; bottom: -22px; }
+    .svc, .quote, .founder, .case-body { padding: 26px; }
+    .cta-panel { padding: 64px 22px; border-radius: 22px; }
+    .wa-btn { padding: 14px; bottom: 18px; right: 18px; }
     .wa-label { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .reveal { opacity: 1; transform: none; }
+    .marquee-track { animation: none; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-  <a href="#" class="logo">Cloud<span>verto</span></a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#portfolio">Work</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#contact" class="nav-cta">Get in touch</a></li>
-  </ul>
-</nav>
+<div class="nav-wrap" id="navWrap">
+  <nav aria-label="Main">
+    <a href="#top" class="logo" aria-label="Cloudverto home">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <g transform="translate(4, 2)">
+          <path d="M70 8 A42 42 0 1 0 70 84" stroke="#E9EFF5" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M64 20 A30 30 0 1 0 64 72" stroke="#3EE0A8" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M58 32 A18 18 0 1 0 58 60" stroke="#E9EFF5" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+          <circle cx="70" cy="8" r="6.5" fill="#3EE0A8"/>
+          <circle cx="70" cy="84" r="6.5" fill="#3EE0A8"/>
+        </g>
+      </svg>
+      <b class="logo-text">Cloud<span>verto</span></b>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact" class="btn btn-primary">Start a project</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</div>
+
+<main id="top">
 
 <!-- HERO -->
-<div style="max-width:1200px;margin:0 auto;">
-  <div class="hero">
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid"></div>
+  </div>
+  <div class="container hero-inner">
     <div>
-      <div class="hero-tag fade-up">AI-powered solutions & Cloud Engineering</div>
-      <h1 class="fade-up delay-1">We build systems that <em>scale</em> with your ambition.</h1>
-      <p class="hero-desc fade-up delay-2">Cloudverto is a software engineering agency that builds high-performance SaaS platforms, cloud infrastructure, and AI-powered solutions for ambitious businesses worldwide.</p>
-      <div class="hero-actions fade-up delay-3">
-        <a href="#contact" class="btn-primary">Start a project</a>
-        <a href="#portfolio" class="btn-secondary">See our work</a>
+      <div class="badge reveal"><b>New</b> AI-powered solutions & Cloud Engineering</div>
+      <h1 class="reveal d1">We build systems that <span class="grad-text">scale</span> with your ambition.</h1>
+      <p class="hero-desc reveal d2">Cloudverto is a software engineering agency that builds high-performance SaaS platforms, cloud infrastructure, and AI-powered solutions for ambitious businesses worldwide.</p>
+      <div class="hero-actions reveal d3">
+        <a href="#contact" class="btn btn-primary">Start a project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#work" class="btn btn-ghost">See our work</a>
+      </div>
+      <div class="trust reveal d4">
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AWS Cloud</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Azure Certified</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>UAE Based</span>
+        <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Remote-first</span>
       </div>
     </div>
-    <div class="hero-visual fade-up delay-4">
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+
+    <div class="hero-visual reveal d3" aria-hidden="true">
+      <div class="float-chip chip-1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span>Enterprise-grade<small>OWASP ready</small></span>
+      </div>
+      <div class="console">
+        <div class="console-bar">
+          <i></i><i></i><i></i>
+          <span class="console-title">cloudverto / production</span>
+          <span class="live">LIVE</span>
         </div>
-        <div>
-          <div class="stat-label">Engineering experience</div>
-          <div class="stat-value">10+ years building at scale</div>
+        <div class="console-body">
+          <div class="metrics">
+            <div class="metric"><div class="metric-label">Uptime</div><div class="metric-val">99.99<small>%</small></div></div>
+            <div class="metric"><div class="metric-label">Users</div><div class="metric-val">1M<small>+</small></div></div>
+            <div class="metric"><div class="metric-label">Experience</div><div class="metric-val">10<small>+ yrs</small></div></div>
+          </div>
+          <div class="chart">
+            <div class="chart-head"><span>Throughput</span><b>autoscaling ↑</b></div>
+            <svg viewBox="0 0 400 90" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="fillG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3EE0A8" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#3EE0A8" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="lineG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#1D9E75"/>
+                  <stop offset=".6" stop-color="#3EE0A8"/>
+                  <stop offset="1" stop-color="#38BDF8"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 78 C30 74 45 66 70 68 S110 58 135 54 S175 60 200 46 S245 34 270 38 S315 22 340 20 S380 10 400 6 L400 90 L0 90 Z" fill="url(#fillG)"/>
+              <path class="line" d="M0 78 C30 74 45 66 70 68 S110 58 135 54 S175 60 200 46 S245 34 270 38 S315 22 340 20 S380 10 400 6" fill="none" stroke="url(#lineG)" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="terminal">
+            <div class="ln"><span class="p">$</span> git push origin main</div>
+            <div class="ln"><span class="ok">✓</span> tests passed <span class="d">· lint · types · e2e</span></div>
+            <div class="ln"><span class="ok">✓</span> docker image built <span class="d">· cached layers</span></div>
+            <div class="ln"><span class="ok">✓</span> deployed <span class="d">· zero downtime · health ok</span></div>
+            <div class="ln"><span class="p">$</span> <span class="cursor"></span></div>
+          </div>
         </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        </div>
-        <div>
-          <div class="stat-label">Platform reliability</div>
-          <div class="stat-value">99.99% uptime, zero compromise</div>
-        </div>
+      <div class="float-chip chip-2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>
+        <span>Multi-tenant SaaS<small>built to scale from day one</small></span>
       </div>
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div>
-          <div class="stat-label">Security standard</div>
-          <div class="stat-value">Enterprise-grade, OWASP ready</div>
-        </div>
-      </div>
-      <div class="trust-row">
-        <div class="trust-pill">AWS Cloud</div>
-        <div class="trust-pill">Azure Certified</div>
-        <div class="trust-pill">UAE Based</div>
-        <div class="trust-pill">Remote-first</div>
-      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TECH MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-label">The stack we ship with</div>
+  <div class="marquee" aria-label="Technologies we work with">
+    <div class="marquee-track">
+      <span class="tech">Node.js</span><span class="tech">Laravel</span><span class="tech">Python</span><span class="tech">React</span><span class="tech">Vue.js</span><span class="tech">AWS</span><span class="tech">Azure</span><span class="tech">Docker</span><span class="tech">PostgreSQL</span><span class="tech">MySQL</span><span class="tech">Redis</span><span class="tech">RabbitMQ</span><span class="tech">Stripe</span><span class="tech">UAE Pass</span><span class="tech">LLM Integration</span><span class="tech">CI/CD</span><span class="tech">JWT / OAuth</span>
+      <span class="tech" aria-hidden="true">Node.js</span><span class="tech" aria-hidden="true">Laravel</span><span class="tech" aria-hidden="true">Python</span><span class="tech" aria-hidden="true">React</span><span class="tech" aria-hidden="true">Vue.js</span><span class="tech" aria-hidden="true">AWS</span><span class="tech" aria-hidden="true">Azure</span><span class="tech" aria-hidden="true">Docker</span><span class="tech" aria-hidden="true">PostgreSQL</span><span class="tech" aria-hidden="true">MySQL</span><span class="tech" aria-hidden="true">Redis</span><span class="tech" aria-hidden="true">RabbitMQ</span><span class="tech" aria-hidden="true">Stripe</span><span class="tech" aria-hidden="true">UAE Pass</span><span class="tech" aria-hidden="true">LLM Integration</span><span class="tech" aria-hidden="true">CI/CD</span><span class="tech" aria-hidden="true">JWT / OAuth</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="stat-num grad-text" data-count="10" data-suffix="+">10+</div><div class="stat-label">Years of engineering experience</div></div>
+      <div class="stat"><div class="stat-num grad-text" data-count="50" data-suffix="+">50+</div><div class="stat-label">Projects delivered</div></div>
+      <div class="stat"><div class="stat-num grad-text" data-count="99.99" data-decimals="2" data-suffix="%">99.99%</div><div class="stat-label">Platform uptime delivered</div></div>
+      <div class="stat"><div class="stat-num grad-text" data-count="3">3</div><div class="stat-label">Countries worked across</div></div>
     </div>
   </div>
 </div>
 
 <!-- SERVICES -->
-<section class="services-bg" id="services">
+<section id="services">
   <div class="container">
-    <div class="section-tag">What we do</div>
-    <h2>End-to-end engineering,<br>done right the first time.</h2>
-    <p class="section-desc">From early-stage MVPs to enterprise SaaS platforms — we design, architect, and build software that performs under pressure and grows with your business.</p>
-    <div class="services-grid">
-
-      <div class="service-item">
-        <div class="service-num">01</div>
-        <div class="service-title">Custom Software Development</div>
-        <div class="service-desc">We build full-stack web applications tailored to your exact requirements — not templated, not generic. Whether it's a client-facing product or an internal tool, we architect for performance, security, and long-term maintainability. Expect clean code, SOLID principles, and a system your team can actually work with.</div>
-        <div class="service-tags">
-          <span class="service-tag">Node.js</span>
-          <span class="service-tag">Laravel</span>
-          <span class="service-tag">Vue.js</span>
-          <span class="service-tag">React</span>
-          <span class="service-tag">PHP</span>
-        </div>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">What we do</div>
+        <h2 class="reveal d1">End-to-end engineering,<br>done right the <span class="grad-text">first time.</span></h2>
       </div>
+      <p class="lead reveal d2">From early-stage MVPs to enterprise SaaS platforms — we design, architect, and build software that performs under pressure and grows with your business.</p>
+    </div>
 
-      <div class="service-item">
-        <div class="service-num">02</div>
-        <div class="service-title">SaaS Development</div>
-        <div class="service-desc">We've built multi-tenant SaaS platforms that serve millions of users — and we know the pitfalls. From database schema design to subscription billing, role-based access control, and white-labelling, we handle the full product lifecycle. Your SaaS will be built to handle growth from day one, not retrofitted for it later.</div>
-        <div class="service-tags">
-          <span class="service-tag">Multi-tenant</span>
-          <span class="service-tag">Stripe</span>
-          <span class="service-tag">RBAC</span>
-          <span class="service-tag">White-label</span>
+    <div class="bento">
+      <article class="card svc wide reveal">
+        <div class="svc-top">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+          <span class="svc-num">01</span>
         </div>
-      </div>
+        <h3>Custom Software Development</h3>
+        <p>We build full-stack web applications tailored to your exact requirements — not templated, not generic. Whether it's a client-facing product or an internal tool, we architect for performance, security, and long-term maintainability. Expect clean code, SOLID principles, and a system your team can actually work with.</p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Laravel</span><span class="tag">Vue.js</span><span class="tag">React</span><span class="tag">PHP</span></div>
+      </article>
 
-      <div class="service-item">
-        <div class="service-num">03</div>
-        <div class="service-title">Cloud Infrastructure</div>
-        <div class="service-desc">We design and manage cloud architecture on AWS and Azure — not just deploying to a server, but building infrastructure that scales automatically, recovers from failure, and costs you only what it should. Redis caching, load balancing, CI/CD pipelines, Docker containers, and monitoring are all part of a standard engagement.</div>
-        <div class="service-tags">
-          <span class="service-tag">AWS</span>
-          <span class="service-tag">Azure</span>
-          <span class="service-tag">Docker</span>
-          <span class="service-tag">Jenkins</span>
-          <span class="service-tag">Redis</span>
+      <article class="card svc wide reveal d1">
+        <div class="svc-top">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <span class="svc-num">02</span>
         </div>
-      </div>
+        <h3>SaaS Development</h3>
+        <p>We've built multi-tenant SaaS platforms that serve millions of users — and we know the pitfalls. From database schema design to subscription billing, role-based access control, and white-labelling, we handle the full product lifecycle. Your SaaS will be built to handle growth from day one, not retrofitted for it later.</p>
+        <div class="tags"><span class="tag">Multi-tenant</span><span class="tag">Stripe</span><span class="tag">RBAC</span><span class="tag">White-label</span></div>
+      </article>
 
-      <div class="service-item">
-        <div class="service-num">04</div>
-        <div class="service-title">API Development & Integrations</div>
-        <div class="service-desc">We design APIs that developers love and systems rely on. From RESTful and WebSocket APIs to complex third-party integrations — payment gateways, government services (UAE Pass, ICP, CID), CRM platforms, SMS providers, and more. If there's an API to integrate, we've likely done it — and documented it properly.</div>
-        <div class="service-tags">
-          <span class="service-tag">REST</span>
-          <span class="service-tag">WebSocket</span>
-          <span class="service-tag">UAE Pass</span>
-          <span class="service-tag">Stripe</span>
-          <span class="service-tag">Postman</span>
+      <article class="card svc reveal">
+        <div class="svc-top">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19h11.5z"/></svg></div>
+          <span class="svc-num">03</span>
         </div>
-      </div>
+        <h3>Cloud Infrastructure</h3>
+        <p>We design and manage cloud architecture on AWS and Azure — not just deploying to a server, but building infrastructure that scales automatically, recovers from failure, and costs you only what it should. Redis caching, load balancing, CI/CD pipelines, Docker containers, and monitoring are all part of a standard engagement.</p>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">Redis</span></div>
+      </article>
 
-      <div class="service-item">
-        <div class="service-num">05</div>
-        <div class="service-title">AI-Powered Solutions</div>
-        <div class="service-desc">AI isn't a feature to bolt on — it's a capability to design around. We help businesses identify where AI creates real value, then build it in: intelligent automation, smart search, content generation pipelines, recommendation engines, and AI-powered workflows embedded into your existing or new products.</div>
-        <div class="service-tags">
-          <span class="service-tag">AI Automation</span>
-          <span class="service-tag">LLM Integration</span>
-          <span class="service-tag">Smart Workflows</span>
+      <article class="card svc reveal d1">
+        <div class="svc-top">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/></svg></div>
+          <span class="svc-num">04</span>
         </div>
-      </div>
+        <h3>API Development & Integrations</h3>
+        <p>We design APIs that developers love and systems rely on. From RESTful and WebSocket APIs to complex third-party integrations — payment gateways, government services (UAE Pass, ICP, CID), CRM platforms, SMS providers, and more. If there's an API to integrate, we've likely done it — and documented it properly.</p>
+        <div class="tags"><span class="tag">REST</span><span class="tag">WebSocket</span><span class="tag">UAE Pass</span><span class="tag">Stripe</span><span class="tag">Postman</span></div>
+      </article>
 
-      <div class="service-item">
-        <div class="service-num">06</div>
-        <div class="service-title">Tech Consulting</div>
-        <div class="service-desc">Sometimes you need a senior engineer's eye more than a build team. We offer architecture reviews, technology stack selection, performance audits, security assessments, and strategic guidance for CTOs and founders making critical technical decisions. Honest, vendor-neutral advice — grounded in years of real-world delivery.</div>
-        <div class="service-tags">
-          <span class="service-tag">Architecture</span>
-          <span class="service-tag">Security Audit</span>
-          <span class="service-tag">Perf Review</span>
-          <span class="service-tag">Stack Advisory</span>
+      <article class="card svc reveal d2">
+        <div class="svc-top">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></div>
+          <span class="svc-num">05</span>
         </div>
-      </div>
+        <h3>AI-Powered Solutions</h3>
+        <p>AI isn't a feature to bolt on — it's a capability to design around. We help businesses identify where AI creates real value, then build it in: intelligent automation, smart search, content generation pipelines, recommendation engines, and AI-powered workflows embedded into your existing or new products.</p>
+        <div class="tags"><span class="tag">AI Automation</span><span class="tag">LLM Integration</span><span class="tag">Smart Workflows</span></div>
+      </article>
 
+      <article class="card svc full reveal">
+        <div class="svc-top">
+          <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg></div>
+          <span class="svc-num">06</span>
+        </div>
+        <h3>Tech Consulting</h3>
+        <p>Sometimes you need a senior engineer's eye more than a build team. We offer architecture reviews, technology stack selection, performance audits, security assessments, and strategic guidance for CTOs and founders making critical technical decisions. Honest, vendor-neutral advice — grounded in years of real-world delivery.</p>
+        <div class="tags"><span class="tag">Architecture</span><span class="tag">Security Audit</span><span class="tag">Perf Review</span><span class="tag">Stack Advisory</span></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- PORTFOLIO -->
-<section id="portfolio">
+<!-- WORK -->
+<section id="work" class="work-section">
   <div class="container">
-    <div class="section-tag">Selected work</div>
-    <h2>Projects built to perform,<br>designed to last.</h2>
-    <p class="section-desc">Real systems, real scale. Here's a selection of platforms and products we've designed, built, and delivered.</p>
-
-    <div class="portfolio-grid">
-
-      <!-- FEATURED -->
-      <div class="portfolio-card featured">
-        <div class="portfolio-visual">
-          <div class="portfolio-logo">SOP <span></span> </div>
-        </div>
-        <div class="portfolio-content">
-          <div class="portfolio-category">SaaS · Operations Platform · UAE</div>
-          <div class="portfolio-title">Enterprise Operations Platform — Multi-tenant SaaS</div>
-          <p class="portfolio-desc">A large-scale, multi-tenant SaaS platform automating complex operational workflows for an enterprise client in the UAE. The system handles bookings, access control, payment processing, government API integrations, and real-time operations across multiple tenants simultaneously — engineered to support millions of users with enterprise-grade reliability.</p>
-          <div class="portfolio-results">
-            <div class="result-item">
-              <div class="result-num">99.99%</div>
-              <div class="result-label">Uptime</div>
-            </div>
-            <div class="result-item">
-              <div class="result-num">1M+</div>
-              <div class="result-label">Users supported</div>
-            </div>
-            <div class="result-item">
-              <div class="result-num">5+</div>
-              <div class="result-label">Gov. integrations</div>
-            </div>
-          </div>
-          <div class="portfolio-stack">
-            <span class="stack-tag">Node.js</span>
-            <span class="stack-tag">Azure MySQL</span>
-            <span class="stack-tag">Redis</span>
-            <span class="stack-tag">RabbitMQ</span>
-            <span class="stack-tag">Jenkins CI/CD</span>
-            <span class="stack-tag">UAE Pass</span>
-            <span class="stack-tag">ADPAY</span>
-            <span class="stack-tag">Vue.js</span>
-          </div>
-        </div>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Selected work</div>
+        <h2 class="reveal d1">Projects built to perform,<br><span class="grad-text">designed to last.</span></h2>
       </div>
+      <p class="lead reveal d2">Real systems, real scale. Here's a selection of platforms and products we've designed, built, and delivered.</p>
+    </div>
+
+    <div class="work-grid">
+      <!-- FEATURED -->
+      <article class="card case featured reveal">
+        <div class="case-visual" aria-hidden="true">
+          <svg viewBox="0 0 440 320" fill="none">
+            <!-- connections -->
+            <g stroke="#3EE0A8" stroke-opacity=".55" stroke-width="1.5">
+              <path class="flow" d="M220 64 V112"/>
+              <path class="flow" d="M220 152 L90 204"/>
+              <path class="flow" d="M220 152 V204"/>
+              <path class="flow" d="M220 152 L350 204"/>
+              <path class="flow" d="M90 244 L150 276"/>
+              <path class="flow" d="M220 244 V268"/>
+              <path class="flow" d="M350 244 L290 276"/>
+            </g>
+            <!-- client -->
+            <rect x="160" y="24" width="120" height="40" rx="12" fill="#0F2233" stroke="#38BDF8" stroke-opacity=".5"/>
+            <text x="220" y="49" fill="#E9EFF5" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">Tenants · Users</text>
+            <!-- gateway -->
+            <rect x="140" y="112" width="160" height="40" rx="12" fill="#0E2A22" stroke="#3EE0A8"/>
+            <text x="220" y="137" fill="#3EE0A8" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">API Gateway · RBAC</text>
+            <!-- services -->
+            <rect x="30" y="204" width="120" height="40" rx="12" fill="#0F2233" stroke="#ffffff" stroke-opacity=".18"/>
+            <text x="90" y="229" fill="#E9EFF5" font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle">Bookings</text>
+            <rect x="160" y="204" width="120" height="40" rx="12" fill="#0F2233" stroke="#ffffff" stroke-opacity=".18"/>
+            <text x="220" y="229" fill="#E9EFF5" font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle">Payments</text>
+            <rect x="290" y="204" width="120" height="40" rx="12" fill="#0F2233" stroke="#ffffff" stroke-opacity=".18"/>
+            <text x="350" y="229" fill="#E9EFF5" font-family="JetBrains Mono, monospace" font-size="11.5" text-anchor="middle">Gov. APIs</text>
+            <!-- data -->
+            <rect x="110" y="268" width="220" height="36" rx="10" fill="#0B1A28" stroke="#38BDF8" stroke-opacity=".35"/>
+            <text x="220" y="291" fill="#8D9DB1" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">MySQL · Redis · RabbitMQ</text>
+          </svg>
+        </div>
+        <div class="case-body">
+          <div class="case-cat">SaaS · Operations Platform · UAE</div>
+          <h3>Enterprise Operations Platform — Multi-tenant SaaS</h3>
+          <p>A large-scale, multi-tenant SaaS platform automating complex operational workflows for an enterprise client in the UAE. The system handles bookings, access control, payment processing, government API integrations, and real-time operations across multiple tenants simultaneously — engineered to support millions of users with enterprise-grade reliability.</p>
+          <div class="results">
+            <div><div class="result-num grad-text">99.99%</div><div class="result-label">Uptime</div></div>
+            <div><div class="result-num grad-text">1M+</div><div class="result-label">Users supported</div></div>
+            <div><div class="result-num grad-text">5+</div><div class="result-label">Gov. integrations</div></div>
+          </div>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Azure MySQL</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span><span class="tag">Jenkins CI/CD</span><span class="tag">UAE Pass</span><span class="tag">ADPAY</span><span class="tag">Vue.js</span></div>
+        </div>
+      </article>
 
       <!-- CARD 2 -->
-      <div class="portfolio-card">
-        <div class="portfolio-visual" style="background:#1A2E42;">
-          <div class="portfolio-logo" style="font-size:22px;">E-Commerce <span>Platform</span></div>
+      <article class="card case reveal">
+        <div class="case-visual">
+          <div class="case-mark">E-Commerce Platform<small>High-traffic · Peak-ready</small></div>
         </div>
-        <div class="portfolio-content">
-          <div class="portfolio-category">Full-stack · E-Commerce · Pakistan</div>
-          <div class="portfolio-title">High-Performance E-Commerce Platform</div>
-          <p class="portfolio-desc">Designed and maintained a large-scale e-commerce platform handling high transaction volumes. Built Redis caching and queue-based background jobs to dramatically reduce server load and improve page response times under peak traffic.</p>
-          <div class="portfolio-results">
-            <div class="result-item">
-              <div class="result-num">60%</div>
-              <div class="result-label">Faster load times</div>
-            </div>
-            <div class="result-item">
-              <div class="result-num">Zero</div>
-              <div class="result-label">Downtime deploys</div>
-            </div>
+        <div class="case-body">
+          <div class="case-cat">Full-stack · E-Commerce · Pakistan</div>
+          <h3>High-Performance E-Commerce Platform</h3>
+          <p>Designed and maintained a large-scale e-commerce platform handling high transaction volumes. Built Redis caching and queue-based background jobs to dramatically reduce server load and improve page response times under peak traffic.</p>
+          <div class="results">
+            <div><div class="result-num grad-text">60%</div><div class="result-label">Faster load times</div></div>
+            <div><div class="result-num grad-text">Zero</div><div class="result-label">Downtime deploys</div></div>
           </div>
-          <div class="portfolio-stack">
-            <span class="stack-tag">Laravel</span>
-            <span class="stack-tag">Redis</span>
-            <span class="stack-tag">MySQL</span>
-            <span class="stack-tag">REST API</span>
-            <span class="stack-tag">CI/CD</span>
-          </div>
+          <div class="tags"><span class="tag">Laravel</span><span class="tag">Redis</span><span class="tag">MySQL</span><span class="tag">REST API</span><span class="tag">CI/CD</span></div>
         </div>
-      </div>
+      </article>
 
       <!-- CARD 3 -->
-      <div class="portfolio-card">
-        <div class="portfolio-visual" style="background:#0F6E56;">
-          <div class="portfolio-logo" style="font-size:22px;">SaaS <span>·</span> Backend</div>
+      <article class="card case reveal d1">
+        <div class="case-visual" style="background: radial-gradient(ellipse at 70% 20%, rgba(56,189,248,0.3), transparent 60%), radial-gradient(ellipse at 20% 90%, rgba(29,158,117,0.3), transparent 55%), #08131F;">
+          <div class="case-mark">SaaS Backend<small>APIs · Data · Team</small></div>
         </div>
-        <div class="portfolio-content">
-          <div class="portfolio-category">API · SaaS Backend · Global</div>
-          <div class="portfolio-title">High-Performance SaaS Backend Infrastructure</div>
-          <p class="portfolio-desc">Designed database schemas, built high-performance RESTful APIs consumed by web and mobile applications, and led a team of developers to maintain high code quality standards — for a growing SaaS product serving international markets.</p>
-          <div class="portfolio-results">
-            <div class="result-item">
-              <div class="result-num">10x</div>
-              <div class="result-label">Query optimisation</div>
-            </div>
-            <div class="result-item">
-              <div class="result-num">3</div>
-              <div class="result-label">Devs mentored</div>
-            </div>
+        <div class="case-body">
+          <div class="case-cat">API · SaaS Backend · Global</div>
+          <h3>High-Performance SaaS Backend Infrastructure</h3>
+          <p>Designed database schemas, built high-performance RESTful APIs consumed by web and mobile applications, and led a team of developers to maintain high code quality standards — for a growing SaaS product serving international markets.</p>
+          <div class="results">
+            <div><div class="result-num grad-text">10x</div><div class="result-label">Query optimisation</div></div>
+            <div><div class="result-num grad-text">3</div><div class="result-label">Devs mentored</div></div>
           </div>
-          <div class="portfolio-stack">
-            <span class="stack-tag">Node.js</span>
-            <span class="stack-tag">PostgreSQL</span>
-            <span class="stack-tag">AWS</span>
-            <span class="stack-tag">Docker</span>
-            <span class="stack-tag">TDD</span>
-          </div>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">TDD</span></div>
         </div>
-      </div>
-
+      </article>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about" style="background:#fff;">
-  <div class="container">
-    <div class="about-grid">
-      <div>
-        <div class="about-stats">
-          <div class="about-stat">
-            <div class="about-stat-num">10+</div>
-            <div class="about-stat-label">Years of engineering experience</div>
-          </div>
-          <div class="about-stat">
-            <div class="about-stat-num">50+</div>
-            <div class="about-stat-label">Projects delivered</div>
-          </div>
-          <div class="about-stat">
-            <div class="about-stat-num">3</div>
-            <div class="about-stat-label">Countries worked across</div>
-          </div>
-          <div class="about-stat">
-            <div class="about-stat-num">∞</div>
-            <div class="about-stat-label">Commitment to uptime</div>
-          </div>
+<section id="about">
+  <div class="container about-grid">
+    <div class="card founder reveal">
+      <div class="founder-head">
+        <div class="avatar">CV</div>
+        <div>
+          <div class="founder-name">The Cloudverto Team</div>
+          <div class="founder-role">Senior Software Engineers & Solution Architects</div>
         </div>
       </div>
-      <div class="about-text">
-        <div class="section-tag">About Cloudverto</div>
-        <h2>Senior engineers. Not junior teams with a senior title.</h2>
-        <p>Cloudverto was founded by Faizan Ali, a Senior Software Engineer and Solution Architect with over 10 years of experience building high-traffic platforms, enterprise SaaS systems, and cloud infrastructure across Pakistan and the UAE.</p>
-        <p>We work with startups and growing businesses who need reliable, senior-level execution — not someone learning on their project. Every engagement is handled with the same engineering rigour we've applied to systems serving millions of users.</p>
-        <p>Based in Abu Dhabi, we work remotely with clients globally — bringing a UAE-region advantage to international projects: government integration expertise, Arabic market knowledge, and timezone flexibility.</p>
-        <div class="skills-list">
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">Laravel</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">Azure</span>
-          <span class="skill-tag">Vue.js</span>
-          <span class="skill-tag">React</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">Redis</span>
-          <span class="skill-tag">RabbitMQ</span>
-          <span class="skill-tag">CI/CD</span>
-          <span class="skill-tag">JWT / OAuth</span>
-        </div>
+      <ul class="founder-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>High-traffic platforms and enterprise SaaS serving millions of users</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Government integration expertise — UAE Pass, ICP, CID</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Arabic market knowledge and timezone flexibility</li>
+      </ul>
+      <div class="mini-stats">
+        <div class="mini"><b>10+</b><span>Years experience</span></div>
+        <div class="mini"><b>50+</b><span>Projects delivered</span></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="eyebrow reveal">About Cloudverto</div>
+      <h2 class="reveal d1">Senior engineers. Not junior teams with a <span class="grad-text">senior title.</span></h2>
+      <p class="reveal d2">Cloudverto is led by <strong>senior software engineers and solution architects</strong> with over 10 years of experience building high-traffic platforms, enterprise SaaS systems, and cloud infrastructure across Pakistan and the UAE.</p>
+      <p class="reveal d2">We work with startups and growing businesses who need reliable, senior-level execution — not someone learning on their project. Every engagement is handled with the same engineering rigour we've applied to systems serving millions of users.</p>
+      <p class="reveal d3">Based in <strong>Abu Dhabi</strong>, we work remotely with clients globally — bringing a UAE-region advantage to international projects: government integration expertise, Arabic market knowledge, and timezone flexibility.</p>
+      <div class="skills reveal d4">
+        <span class="tag">Node.js</span><span class="tag">Laravel</span><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Vue.js</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span><span class="tag">CI/CD</span><span class="tag">JWT / OAuth</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- PROCESS -->
-<section class="process-bg" id="process">
+<section id="process" class="work-section">
   <div class="container">
-    <div class="section-tag">How we work</div>
-    <h2>Simple, transparent, reliable.</h2>
-    <p class="section-desc">No surprises. No scope creep. No bloated teams. Just a clear, repeatable process from first conversation to final deployment.</p>
-    <div class="process-steps">
-      <div class="process-step">
-        <div class="step-num">01</div>
-        <div class="step-title">Discovery & Scoping</div>
-        <div class="step-desc">We start by understanding your goals, users, constraints, and existing systems. No assumptions. We ask the right questions so we can build the right thing — and give you an honest timeline and estimate.</div>
+    <div class="section-head center">
+      <div class="eyebrow reveal">How we work</div>
+      <h2 class="reveal d1">Simple, transparent, <span class="grad-text">reliable.</span></h2>
+      <p class="lead reveal d2">No surprises. No scope creep. No bloated teams. Just a clear, repeatable process from first conversation to final deployment.</p>
+    </div>
+    <div class="process">
+      <div class="step reveal">
+        <div class="step-dot">01</div>
+        <h3>Discovery & Scoping</h3>
+        <p>We start by understanding your goals, users, constraints, and existing systems. No assumptions. We ask the right questions so we can build the right thing — and give you an honest timeline and estimate.</p>
       </div>
-      <div class="process-step">
-        <div class="step-num">02</div>
-        <div class="step-title">Architecture & Design</div>
-        <div class="step-desc">Before writing code, we design the system. Database schema, API contracts, infrastructure topology, security model — all documented and agreed. This saves weeks downstream and prevents expensive rework.</div>
+      <div class="step reveal d1">
+        <div class="step-dot">02</div>
+        <h3>Architecture & Design</h3>
+        <p>Before writing code, we design the system. Database schema, API contracts, infrastructure topology, security model — all documented and agreed. This saves weeks downstream and prevents expensive rework.</p>
       </div>
-      <div class="process-step">
-        <div class="step-num">03</div>
-        <div class="step-title">Build & Iterate</div>
-        <div class="step-desc">Agile two-week sprints with weekly demos. You always know what's been built, what's next, and what decisions need your input. Staging environment available throughout — no surprises at launch.</div>
+      <div class="step reveal d2">
+        <div class="step-dot">03</div>
+        <h3>Build & Iterate</h3>
+        <p>Agile two-week sprints with weekly demos. You always know what's been built, what's next, and what decisions need your input. Staging environment available throughout — no surprises at launch.</p>
       </div>
-      <div class="process-step">
-        <div class="step-num">04</div>
-        <div class="step-title">Launch & Support</div>
-        <div class="step-desc">CI/CD deployment, monitoring dashboards, alerting setup, and documentation handover. We don't disappear after go-live — we offer ongoing support, performance tuning, and feature development as you grow.</div>
+      <div class="step reveal d3">
+        <div class="step-dot">04</div>
+        <h3>Launch & Support</h3>
+        <p>CI/CD deployment, monitoring dashboards, alerting setup, and documentation handover. We don't disappear after go-live — we offer ongoing support, performance tuning, and feature development as you grow.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="testimonial-section">
+<section id="testimonials">
   <div class="container">
-    <div class="section-tag">What clients say</div>
-    <h2>Trusted by teams who<br>care about quality.</h2>
-    <p class="section-desc" style="margin-bottom:40px;">We let the work speak — and occasionally, let our clients do it for us.</p>
-    <div class="testimonial-grid">
-      <div class="testimonial-card">
-        <p class="testimonial-quote">"CloudVerto built our entire SaaS backend from scratch. The architecture he designed handled our growth from 0 to 100k users without a single major incident. Exactly what we needed."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">N.</div>
-          <div>
-            <div class="author-name">Naveed.</div>
-            <div class="author-title">CTO, Venue Tech Startup — UAE</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-          <p class="testimonial-quote">"What impressed me most was how CloudVerto thought about problems — not just technically, but from a business perspective. He helped us make smarter architecture decisions early that saved us months later."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">SR</div>
-          <div>
-            <div class="author-name">Sarah R.</div>
-            <div class="author-title">Founder, E-Commerce Platform — Pakistan</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <p class="testimonial-quote">"Reliable, communicative, and technically exceptional. The CI/CD pipeline and Redis caching improvements alone reduced our infrastructure costs by 35%. Highly recommend for any serious project."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">MJ</div>
-          <div>
-            <div class="author-name">Michael J.</div>
-            <div class="author-title">Head of Engineering, SaaS Company — UK</div>
-          </div>
-        </div>
-      </div>
+    <div class="section-head center">
+      <div class="eyebrow reveal">What clients say</div>
+      <h2 class="reveal d1">Trusted by teams who<br>care about <span class="grad-text">quality.</span></h2>
+      <p class="lead reveal d2">We let the work speak — and occasionally, let our clients do it for us.</p>
+    </div>
+    <div class="quotes">
+      <figure class="card quote reveal">
+        <div class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <blockquote>"CloudVerto built our entire SaaS backend from scratch. The architecture he designed handled our growth from 0 to 100k users without a single major incident. Exactly what we needed."</blockquote>
+        <figcaption class="author">
+          <div class="author-av">N.</div>
+          <div><div class="author-name">Naveed.</div><div class="author-title">CTO, Venue Tech Startup — UAE</div></div>
+        </figcaption>
+      </figure>
+      <figure class="card quote reveal d1">
+        <div class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <blockquote>"What impressed me most was how CloudVerto thought about problems — not just technically, but from a business perspective. He helped us make smarter architecture decisions early that saved us months later."</blockquote>
+        <figcaption class="author">
+          <div class="author-av">SR</div>
+          <div><div class="author-name">Sarah R.</div><div class="author-title">Founder, E-Commerce Platform — Pakistan</div></div>
+        </figcaption>
+      </figure>
+      <figure class="card quote reveal d2">
+        <div class="stars" aria-label="5 out of 5"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <blockquote>"Reliable, communicative, and technically exceptional. The CI/CD pipeline and Redis caching improvements alone reduced our infrastructure costs by 35%. Highly recommend for any serious project."</blockquote>
+        <figcaption class="author">
+          <div class="author-av">MJ</div>
+          <div><div class="author-name">Michael J.</div><div class="author-title">Head of Engineering, SaaS Company — UK</div></div>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
-<section class="cta-section" id="contact">
+<section id="contact" style="padding-top: 40px;">
   <div class="container">
-    <div class="section-tag">Let's work together</div>
-    <h2>Ready to build something great?</h2>
-    <p>Tell us what you're working on. We respond within 24 hours and can typically start a discovery call within the week.</p>
-    <div class="contact-options">
-      <div class="contact-card">
-        <div class="contact-card-label">Email us</div>
-        <div class="contact-card-value">contact@cloudverto.com</div>
+    <div class="cta-panel reveal">
+      <div class="eyebrow" style="justify-content:center;">Let's work together</div>
+      <h2>Ready to build something <span class="grad-text">great?</span></h2>
+      <p class="lead">Tell us what you're working on. We respond within 24 hours and can typically start a discovery call within the week.</p>
+      <div class="cta-actions">
+        <a href="mailto:contact@cloudverto.com" class="btn btn-primary">Send us a message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://wa.me/971506602096" target="_blank" rel="noopener" class="btn btn-ghost">Chat on WhatsApp</a>
       </div>
-      <div class="contact-card">
-        <div class="contact-card-label">Call or WhatsApp</div>
-        <div class="contact-card-value">+971 50 266 9654</div>
+      <div class="contacts">
+        <a class="contact" href="mailto:contact@cloudverto.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span><span class="contact-label">Email us</span><span class="contact-val" style="display:block;">contact@cloudverto.com</span></span>
+        </a>
+        <a class="contact" href="tel:+971506602096">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <span><span class="contact-label">Call or WhatsApp</span><span class="contact-val" style="display:block;">+971 50 660 2096</span></span>
+        </a>
+        <a class="contact" href="https://www.linkedin.com/company/cloudverto" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+          <span><span class="contact-label">LinkedIn</span><span class="contact-val" style="display:block;">Connect with us</span></span>
+        </a>
       </div>
-      <div class="contact-card">
-        <div class="contact-card-label">LinkedIn</div>
-        <div class="contact-card-value">linkedin.com/in/cloudverto</div>
-      </div>
+      <p class="cta-note">Based in Abu Dhabi · Available for global remote projects · Response within 24 hours</p>
     </div>
-    <a href="mailto:contact@cloudverto.com" class="btn-primary" style="font-size:15px;padding:14px 32px;">Send us a message</a>
-    <p class="cta-note" style="margin-top:20px;">Based in Abu Dhabi · Available for global remote projects · Response within 4 hours</p>
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
-  <div class="footer-top" style="max-width:1200px;margin:0 auto;">
-    <div class="footer-brand">
-      <div class="footer-logo">Cloud<span>verto</span></div>
-      <p>Cloudverto is a software engineering agency that builds high-performance SaaS platforms, cloud infrastructure, and AI-powered solutions for ambitious businesses worldwide.</p>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo" aria-label="Cloudverto home">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <g transform="translate(4, 2)">
+              <path d="M70 8 A42 42 0 1 0 70 84" stroke="#E9EFF5" stroke-width="12" fill="none" stroke-linecap="round"/>
+              <path d="M64 20 A30 30 0 1 0 64 72" stroke="#3EE0A8" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <path d="M58 32 A18 18 0 1 0 58 60" stroke="#E9EFF5" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+              <circle cx="70" cy="8" r="6.5" fill="#3EE0A8"/>
+              <circle cx="70" cy="84" r="6.5" fill="#3EE0A8"/>
+            </g>
+          </svg>
+          <b class="logo-text">Cloud<span>verto</span></b>
+        </a>
+        <p>Cloudverto is a software engineering agency that builds high-performance SaaS platforms, cloud infrastructure, and AI-powered solutions for ambitious businesses worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Custom Software</a>
+        <a href="#services">SaaS Development</a>
+        <a href="#services">Cloud Infrastructure</a>
+        <a href="#services">API Integrations</a>
+        <a href="#services">AI Solutions</a>
+        <a href="#services">Tech Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/company/cloudverto" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Services</h4>
-      <a href="#services">Custom Software</a>
-      <a href="#services">SaaS Development</a>
-      <a href="#services">Cloud Infrastructure</a>
-      <a href="#services">API Integrations</a>
-      <a href="#services">AI Solutions</a>
-      <a href="#services">Tech Consulting</a>
+    <div class="footer-bottom">
+      <div>© <span id="year">2026</span> Cloudverto. All rights reserved.</div>
+      <div>cloudverto.com · Abu Dhabi, UAE</div>
     </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <a href="#about">About</a>
-      <a href="#portfolio">Work</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-      <a href="https://linkedin.com/in/engrfaizy">LinkedIn</a>
-    </div>
+    <div class="footer-giant" aria-hidden="true">cloudverto</div>
   </div>
-  <div class="footer-bottom" style="max-width:1200px;margin:0 auto;">
-    <div class="footer-copy">© 2026 Cloudverto. All rights reserved.</div>
-    <div class="footer-copy">cloudverto.com · Abu Dhabi, UAE</div>
-  </div>
-  <!-- WHATSAPP FLOAT -->
-  <a href="https://wa.me/971502669654" target="_blank" rel="noopener" class="wa-btn" aria-label="Chat on WhatsApp">
-    <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-    </svg>
-    <span class="wa-label">Let's Talk</span>
-  </a>
 </footer>
 
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/971506602096" target="_blank" rel="noopener" class="wa-btn" aria-label="Chat on WhatsApp">
+  <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="wa-label">Let's Talk</span>
+</a>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var navWrap = document.getElementById('navWrap');
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+
+  // Nav: glass background once scrolled
+  function onScroll() { navWrap.classList.toggle('scrolled', window.scrollY > 24); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  function setMenu(open) {
+    navWrap.classList.toggle('nav-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!navWrap.classList.contains('nav-open')); });
+  navLinks.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  // Count-up numbers
+  function countUp(el) {
+    var target = parseFloat(el.dataset.count);
+    var decimals = parseInt(el.dataset.decimals || '0', 10);
+    var suffix = el.dataset.suffix || '';
+    if (reduced) { el.textContent = target.toFixed(decimals) + suffix; return; }
+    var start = performance.now(), dur = 1600;
+    function tick(now) {
+      var p = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        entry.target.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Cursor spotlight on cards
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
